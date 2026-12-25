@@ -1,0 +1,20 @@
+@model Dictionary<string, int>
+@{
+    int total = Model.Values.Sum();
+}
+@if (Model.Count == 0)
+{
+    <p class="muted">No data yet.</p>
+}
+else
+{
+    foreach (var item in Model)
+    {
+        int percent = total == 0 ? 0 : item.Value * 100 / total;
+        <div class="bar-row">
+            <span class="bar-label">@item.Key</span>
+            <div class="bar-track"><div class="bar-fill" style="width:@(percent)%"></div></div>
+            <span class="bar-value">@item.Value</span>
+        </div>
+    }
+}

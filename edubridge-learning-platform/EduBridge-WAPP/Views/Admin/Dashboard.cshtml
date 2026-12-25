@@ -1,0 +1,56 @@
+@model List<EduBridge_WAPP.Models.Admin.AdminLog>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/admin.css" />
+    <style>
+        /* INTERNAL CSS: used only on the Dashboard page */
+        .stat-card.highlight { border-top: 4px solid #2c7be5; }
+        .section-title { margin: 30px 0 10px; }
+    </style>
+}
+
+<partial name="_AdminNav" />
+
+<div class="admin-page">
+    <h1>Admin Dashboard</h1>
+    <!-- INLINE CSS: style written directly on this tag -->
+    <p style="color:#666; margin-bottom:20px;">Platform overview. Numbers come directly from the database.</p>
+
+    <div class="stat-grid">
+        <div class="stat-card highlight"><span class="stat-number">@ViewBag.UserCount</span><span class="stat-label">Total Users</span></div>
+        <div class="stat-card"><span class="stat-number">@ViewBag.StudentCount</span><span class="stat-label">Students</span></div>
+        <div class="stat-card"><span class="stat-number">@ViewBag.EducatorCount</span><span class="stat-label">Educators</span></div>
+        <div class="stat-card highlight"><span class="stat-number">@ViewBag.CourseCount</span><span class="stat-label">Total Courses</span></div>
+        <div class="stat-card"><span class="stat-number">@ViewBag.PublishedCount</span><span class="stat-label">Published Courses</span></div>
+        <div class="stat-card"><span class="stat-number">@ViewBag.SubmissionCount</span><span class="stat-label">Submissions</span></div>
+        <div class="stat-card"><span class="stat-number">@ViewBag.ThreadCount</span><span class="stat-label">Discussion Threads</span></div>
+    </div>
+
+    <h2 class="section-title">Recent Admin Activity</h2>
+    @if (Model.Count == 0)
+    {
+        <p class="muted">No admin actions have been recorded yet.</p>
+    }
+    else
+    {
+        <table class="admin-table">
+            <tr>
+                <th>When</th>
+                <th>Admin ID</th>
+                <th>Action</th>
+                <th>Details</th>
+            </tr>
+            @foreach (var log in Model)
+            {
+                <tr>
+                    <td>@log.LoggedAt.ToString("dd MMM yyyy HH:mm")</td>
+                    <td>@log.AdminUserId</td>
+                    <td>@log.Action</td>
+                    <td>@log.Details</td>
+                </tr>
+            }
+        </table>
+    }
+</div>

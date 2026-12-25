@@ -1,0 +1,99 @@
+@model List<EduBridge_WAPP.Models.Educator.Course>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .hero {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #2c7be5, #1a5bb7);
+        color: white;
+    }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+    .hero p  { font-size: 1.1rem; opacity: 0.9; }
+
+    .btn-hero-primary {
+        background: white;
+        color: #2c7be5;
+        padding: 10px 28px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 2px solid white;
+    }
+    .btn-hero-outline {
+        background: transparent;
+        color: white;
+        padding: 10px 28px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 2px solid white;
+    }
+    .btn-hero-primary:hover { opacity: 0.9; }
+    .btn-hero-outline:hover { background: rgba(255,255,255,0.15); }
+
+    .section-wrapper {
+        padding: 50px 40px;
+        text-align: center;
+    }
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        color: #1a1a2e;
+    }
+    .courses-preview {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .course-card {
+        background: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        padding: 24px 20px;
+        width: 260px;
+        text-align: left;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .course-card h3 { margin-bottom: 8px; color: #1a1a2e; font-size: 1rem; }
+</style>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Welcome to EduBridge</h1>
+    <p>Learning, Connected.</p>
+    <div style="margin-top: 24px; display:flex; gap:12px; justify-content:center;">
+        <a href="/Auth/Register" class="btn-hero-primary">Register</a>
+        <a href="/Auth/Login"    class="btn-hero-outline">Log In</a>
+    </div>
+    <p style="margin-top: 15px; font-size: 0.95rem; opacity: 0.75;">
+        Browse popular courses or continue where you left off
+    </p>
+</div>
+
+<!-- Popular Courses -->
+<div class="section-wrapper">
+    <h2 class="section-title">Popular Courses</h2>
+
+    <div class="courses-preview">
+        @if (Model != null && Model.Count > 0)
+        {
+            @foreach (var course in Model)
+            {
+                <div class="course-card">
+                    <h3>@course.Title</h3>
+                    <p style="color: #6c757d;">@course.Description</p>
+                </div>
+            }
+        }
+        else
+        {
+            <p style="color:#6c757d; text-align:center; width:100%;">
+                No published courses yet. Check back soon!
+            </p>
+        }
+    </div>
+</div>

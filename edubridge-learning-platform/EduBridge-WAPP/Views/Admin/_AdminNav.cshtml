@@ -1,0 +1,20 @@
+<div class="admin-nav">
+    <a href="/Admin/Dashboard">Dashboard</a>
+    <a href="/Admin/UserManagement">Users</a>
+    <a href="/Admin/StudentManagement">Students</a>
+    <a href="/Admin/EducatorManagement">Educators</a>
+    <a href="/Admin/CourseMonitoring">Courses</a>
+    <a href="/Admin/ContentManagement">Content</a>
+    <a href="/Admin/DiscussionMonitoring">Discussions</a>
+    <a href="/Admin/Reports">Reports</a>
+    <a href="/Admin/SystemSettings">Settings</a>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-error">@TempData["Error"]</div>
+}

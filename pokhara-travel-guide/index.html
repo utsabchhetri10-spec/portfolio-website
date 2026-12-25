@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokhara Travel Guide</title>
+<meta name="description" content="A simple guide to places to visit in Pokhara, Nepal, with a day planner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <nav class="top"><span class="logo">Pokhara Guide</span><a href="#places">Places</a><a href="#plan">My day plan</a></nav>
+  <div class="hero-text">
+    <h1>Lakes below, Annapurna above.</h1>
+    <p>Pick the places you want to see, build a day plan, and keep it on your phone.</p>
+    <a class="btn" href="#places">Explore places</a>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V90l120-50 90 40 140-70 120 80 130-60 110 50 150-90 140 70 100-40 100 50v100z"/></svg>
+</header>
+<main>
+  <section id="places" class="wrap">
+    <h2>Places to visit</h2>
+    <div class="filters" role="group" aria-label="Filter places">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="Lake">Lakes</button>
+      <button class="chip" data-cat="Viewpoint">Viewpoints</button>
+      <button class="chip" data-cat="Culture">Culture</button>
+      <button class="chip" data-cat="Adventure">Adventure</button>
+    </div>
+    <div id="cards" class="cards"></div>
+  </section>
+  <section id="plan" class="wrap plan">
+    <h2>My day plan</h2>
+    <p id="empty" class="muted">Nothing here yet. Press "Add to plan" on a place.</p>
+    <ol id="planList"></ol>
+    <p id="total" class="muted" aria-live="polite"></p>
+    <button id="clearPlan" class="link">Clear plan</button>
+  </section>
+</main>
+<footer>Built by Utsab Chhetri with HTML, CSS and JavaScript</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+@model List<EduBridge_WAPP.Models.Auth.User>
+@{
+    ViewData["Title"] = "User Management";
+    var roles = (Dictionary<int, string>)ViewBag.Roles;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/admin.css" />
+}
+
+<partial name="_AdminNav" />
+
+<div class="admin-page">
+    <h1>User Management</h1>
+    <p class="muted">Total users: @Model.Count</p>
+
+    <table class="admin-table">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Action</th>
+        </tr>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.UserId</td>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+                <td>@(roles.ContainsKey(user.RoleId) ? roles[user.RoleId] : "Unknown")</td>
+                <td><span class="badge @(user.IsActive ? "badge-green" : "badge-red")">@(user.IsActive ? "Active" : "Inactive")</span></td>
+                <td>@user.CreatedAt.ToString("dd MMM yyyy")</td>
+                <td>
+                    <form method="post" asp-action="ToggleUserStatus" asp-route-id="@user.UserId">
+                        <input type="hidden" name="returnTo" value="UserManagement" />
+                        <button type="submit" class="btn @(user.IsActive ? "btn-danger" : "btn-success")">@(user.IsActive ? "Deactivate" : "Activate")</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

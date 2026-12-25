@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EduBridge</title>
+
+    <!-- External CSS (site-wide base) -->
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <!-- Page-specific CSS injected here -->
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    <!-- ============================================================
+         NAVIGATION BAR
+         OWNED BY: Bimal. Do not edit this shared nav.
+         ============================================================ -->
+    <nav class="navbar">
+        <a class="navbar-brand" href="/">&#9634; EduBridge</a>
+        <div class="nav-links">
+            @if (Context.Session.GetString("UserRole") == "Student")
+            {
+                <a href="/Student/Dashboard">Dashboard</a>
+                <a href="/Student/MyCourses">My Courses</a>
+            }
+            else if (Context.Session.GetString("UserRole") == "Educator")
+            {
+                <a href="/Educator/Dashboard">Dashboard</a>
+                <a href="/Educator/MyCourses">My Courses</a>
+            }
+            else if (Context.Session.GetString("UserRole") == "Administrator")
+            {
+                <a href="/Admin/Dashboard">Admin Panel</a>
+            }
+            else
+            {
+                <a href="/">Home</a>
+            }
+
+            @if (!string.IsNullOrEmpty(Context.Session.GetString("UserName")))
+            {
+                <a href="/Auth/Profile">Profile</a>
+                <a href="/Auth/Logout">Logout</a>
+            }
+            else
+            {
+                <a href="/Auth/Login">Log In</a>
+                <a href="/Auth/Register" class="btn-register">Register</a>
+            }
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>
+            <a href="/Home/Contact">Contact Info</a> |
+            <a href="/Home/Privacy">Privacy Policy</a> |
+            <a href="/Home/Terms">Terms of Services</a>
+        </p>
+        <p>&copy; @DateTime.Now.Year EduBridge - Learning, Connected</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

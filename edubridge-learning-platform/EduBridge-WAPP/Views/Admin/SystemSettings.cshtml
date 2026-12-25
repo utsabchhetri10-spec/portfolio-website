@@ -1,0 +1,32 @@
+@model List<EduBridge_WAPP.Models.Admin.SystemSetting>
+@{
+    ViewData["Title"] = "System Settings";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/admin.css" />
+}
+
+<partial name="_AdminNav" />
+
+<div class="admin-page">
+    <h1>System Settings</h1>
+    <p class="muted">Platform-wide settings. Other modules only read these values.</p>
+
+    <table class="admin-table">
+        <tr>
+            <th>Setting</th>
+            <th>Value</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+        @foreach (var setting in Model)
+        {
+            <tr>
+                <td>@setting.SettingKey</td>
+                <td>@setting.SettingValue</td>
+                <td>@setting.Description</td>
+                <td><a class="btn btn-primary" asp-action="EditSetting" asp-route-id="@setting.SystemSettingId">Edit</a></td>
+            </tr>
+        }
+    </table>
+</div>

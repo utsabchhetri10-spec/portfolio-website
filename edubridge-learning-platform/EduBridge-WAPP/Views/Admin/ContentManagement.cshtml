@@ -1,0 +1,48 @@
+@model List<EduBridge_WAPP.Models.Educator.LearningMaterial>
+@{
+    ViewData["Title"] = "Content Management";
+    var courseTitles = (Dictionary<int, string>)ViewBag.CourseTitles;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/admin.css" />
+}
+
+<partial name="_AdminNav" />
+
+<div class="admin-page">
+    <h1>Content Management</h1>
+    <p class="muted">Total learning materials: @Model.Count</p>
+
+    @if (Model.Count == 0)
+    {
+        <p class="muted">No learning materials have been uploaded yet.</p>
+    }
+    else
+    {
+        <table class="admin-table">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Course</th>
+                <th>File</th>
+                <th>Uploaded</th>
+                <th>Action</th>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.LearningMaterialId</td>
+                    <td>@item.Title</td>
+                    <td>@(courseTitles.ContainsKey(item.CourseId) ? courseTitles[item.CourseId] : "Unknown")</td>
+                    <td>@item.FilePath</td>
+                    <td>@item.UploadedAt.ToString("dd MMM yyyy")</td>
+                    <td>
+                        <form method="post" asp-action="DeleteMaterial" asp-route-id="@item.LearningMaterialId" onsubmit="return confirm('Delete this material? This cannot be undone.');">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>

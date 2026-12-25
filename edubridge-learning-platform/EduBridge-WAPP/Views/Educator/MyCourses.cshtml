@@ -1,0 +1,15 @@
+@model List<EduBridge_WAPP.Models.Educator.Course>
+@{ ViewData["Title"]="My Courses"; }
+@section Styles { <link rel="stylesheet" href="~/css/educator/educator.css" /><style>.published{color:#166534;font-weight:600;} .draft{color:#92400e;font-weight:600;}</style> }
+<div class="educator-shell">
+  <div class="educator-header"><h1 style="margin:0;">My Courses</h1><a class="btn-e btn-e-primary" href="/Educator/CreateCourse">Create Course</a></div>
+  <div class="educator-nav"><a href="/Educator/Dashboard">Dashboard</a><a class="active" href="/Educator/MyCourses">My Courses</a><a href="/Educator/CreateCourse">Create Course</a><a href="/Educator/CourseContentManagement">Content</a><a href="/Educator/AssignmentManagement">Assignments</a><a href="/Educator/QuizManagement">Quizzes</a><a href="/Educator/StudentSubmissions">Submissions</a></div>
+  @if (TempData["Success"]!=null){<div class="alert alert-success">@TempData["Success"]</div>}
+  <table class="e-table"><thead><tr><th>Title</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody>
+  @foreach (var c in Model) {
+    <tr><td>@c.Title<br/><span class="muted">@c.Description</span></td><td class="@(c.Status=="Published"?"published":"draft")">@c.Status</td><td>@c.CreatedAt.ToString("dd MMM yyyy")</td>
+    <td><div class="action-row"><a class="btn-e btn-e-secondary" href="/Educator/EditCourse/@c.CourseId">Edit</a><a class="btn-e btn-e-secondary" href="/Educator/CourseContentManagement?courseId=@c.CourseId">Content</a>
+    <form asp-action="DeleteCourse" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@c.CourseId" /><button class="btn-e btn-e-danger" type="submit">Delete</button></form></div></td></tr>
+  }
+  </tbody></table>
+</div>

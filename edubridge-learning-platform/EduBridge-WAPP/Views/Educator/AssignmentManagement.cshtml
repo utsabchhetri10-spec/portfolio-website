@@ -1,0 +1,26 @@
+@model EduBridge_WAPP.Models.Educator.AssignmentFormViewModel
+@{ ViewData["Title"]="Assignment Management"; var courses = ViewBag.Courses as List<EduBridge_WAPP.Models.Educator.Course> ?? new(); var assignments = ViewBag.Assignments as List<EduBridge_WAPP.Models.Educator.Assignment> ?? new(); }
+@section Styles { <link rel="stylesheet" href="~/css/educator/educator.css" /><style>.grid2{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;}@@media(max-width:900px){.grid2{grid-template-columns:1fr;}}</style> }
+<div class="educator-shell">
+  <div class="educator-header"><h1 style="margin:0;">Assignment Management</h1></div>
+  <div class="educator-nav"><a href="/Educator/Dashboard">Dashboard</a><a href="/Educator/MyCourses">My Courses</a><a href="/Educator/CreateCourse">Create Course</a><a href="/Educator/CourseContentManagement">Content</a><a class="active" href="/Educator/AssignmentManagement">Assignments</a><a href="/Educator/QuizManagement">Quizzes</a><a href="/Educator/StudentSubmissions">Submissions</a></div>
+  @if (TempData["Success"]!=null){<div class="alert alert-success">@TempData["Success"]</div>}
+  <div class="grid2">
+    <div class="e-card"><h3>Create / Update</h3>
+      <form asp-action="AssignmentManagement" method="post">@Html.AntiForgeryToken()<input type="hidden" asp-for="AssignmentId"/>
+        <div class="form-group"><label>Course</label><select asp-for="CourseId"><option value="">Select course</option>@foreach(var c in courses){<option value="@c.CourseId">@c.Title</option>}</select><span asp-validation-for="CourseId" style="color:#c0392b"></span></div>
+        <div class="form-group"><label asp-for="Title"></label><input asp-for="Title"/><span asp-validation-for="Title" style="color:#c0392b"></span></div>
+        <div class="form-group"><label asp-for="TotalMarks"></label><input asp-for="TotalMarks" type="number" min="1"/></div>
+        <div class="form-group"><label asp-for="Deadline"></label><input asp-for="Deadline" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}"/></div>
+        <div class="form-group"><label asp-for="Description"></label><textarea asp-for="Description" rows="3"></textarea></div>
+        <button class="btn-e btn-e-primary" type="submit">Save</button>
+      </form>
+    </div>
+    <div class="e-card"><h3>Existing Assignments</h3>
+      <table class="e-table"><thead><tr><th>Title</th><th>Course</th><th>Deadline</th><th>Marks</th><th></th></tr></thead><tbody>
+      @foreach(var a in assignments){<tr><td>@a.Title</td><td>@a.CourseId</td><td>@a.Deadline.ToString("dd MMM yyyy")</td><td>@a.TotalMarks</td><td><form asp-action="DeleteAssignment" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@a.AssignmentId"/><button class="btn-e btn-e-danger" type="submit">Delete</button></form></td></tr>}
+      </tbody></table>
+    </div>
+  </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

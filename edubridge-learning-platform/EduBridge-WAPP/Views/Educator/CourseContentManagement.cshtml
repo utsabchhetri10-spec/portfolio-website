@@ -1,0 +1,22 @@
+@{ ViewData["Title"]="Course Content Management";
+   var courses = ViewBag.Courses as List<EduBridge_WAPP.Models.Educator.Course> ?? new();
+   var materials = ViewBag.Materials as List<EduBridge_WAPP.Models.Educator.LearningMaterial> ?? new();
+   var assignments = ViewBag.Assignments as List<EduBridge_WAPP.Models.Educator.Assignment> ?? new();
+   var quizzes = ViewBag.Quizzes as List<EduBridge_WAPP.Models.Educator.Quiz> ?? new();
+   int? selected = ViewBag.SelectedCourseId as int?; }
+@section Styles { <link rel="stylesheet" href="~/css/educator/educator.css" /><style>.filter{max-width:360px;margin-bottom:16px;}</style> }
+<div class="educator-shell">
+  <div class="educator-header"><h1 style="margin:0;">Course Content</h1><a class="btn-e btn-e-primary" href="/Educator/UploadMaterials?courseId=@selected">Upload Material</a></div>
+  <div class="educator-nav"><a href="/Educator/Dashboard">Dashboard</a><a href="/Educator/MyCourses">My Courses</a><a href="/Educator/CreateCourse">Create Course</a><a class="active" href="/Educator/CourseContentManagement">Content</a><a href="/Educator/AssignmentManagement">Assignments</a><a href="/Educator/QuizManagement">Quizzes</a><a href="/Educator/StudentSubmissions">Submissions</a></div>
+  @if (TempData["Success"]!=null){<div class="alert alert-success">@TempData["Success"]</div>}
+  <form method="get" class="filter"><label>Course</label><select name="courseId" onchange="this.form.submit()">@foreach(var c in courses){<option value="@c.CourseId" selected="@(selected==c.CourseId)">@c.Title</option>}</select></form>
+  <h3 class="section-title">Materials</h3>
+  <table class="e-table"><thead><tr><th>Title</th><th>File</th><th>Uploaded</th><th>Action</th></tr></thead><tbody>
+  @foreach (var m in materials){<tr><td>@m.Title</td><td><a href="@m.FilePath" target="_blank">Open</a></td><td>@m.UploadedAt.ToString("dd MMM yyyy")</td>
+  <td><form asp-action="DeleteMaterial" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@m.LearningMaterialId"/><input type="hidden" name="courseId" value="@m.CourseId"/><button class="btn-e btn-e-danger" type="submit">Delete</button></form></td></tr>}
+  </tbody></table>
+  <h3 class="section-title">Assignments</h3>
+  <table class="e-table"><thead><tr><th>Title</th><th>Deadline</th><th>Total Marks</th></tr></thead><tbody>@foreach(var a in assignments){<tr><td>@a.Title</td><td>@a.Deadline.ToString("dd MMM yyyy")</td><td>@a.TotalMarks</td></tr>}</tbody></table>
+  <h3 class="section-title">Quizzes</h3>
+  <table class="e-table"><thead><tr><th>Title</th><th>Time Limit</th></tr></thead><tbody>@foreach(var q in quizzes){<tr><td>@q.Title</td><td>@q.TimeLimitMinutes min</td></tr>}</tbody></table>
+</div>

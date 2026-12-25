@@ -1,0 +1,56 @@
+@model List<EduBridge_WAPP.Models.Student.DiscussionThread>
+@{
+    ViewData["Title"] = "Discussion Monitoring";
+    var names = (Dictionary<int, string>)ViewBag.UserNames;
+    var postCounts = (Dictionary<int, int>)ViewBag.PostCounts;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/admin.css" />
+}
+
+<partial name="_AdminNav" />
+
+<div class="admin-page">
+    <h1>Discussion Monitoring</h1>
+    <p class="muted">Total threads: @Model.Count</p>
+
+    @if (Model.Count == 0)
+    {
+        <p class="muted">No discussion threads have been created yet.</p>
+    }
+    else
+    {
+        <table class="admin-table">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Message</th>
+                <th>Posted by</th>
+                <th>Replies</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+            @foreach (var thread in Model)
+            {
+                <tr>
+                    <td>@thread.DiscussionThreadId</td>
+                    <td>@thread.Title</td>
+                    <td>@(thread.Body.Length > 60 ? thread.Body.Substring(0, 60) + "..." : thread.Body)</td>
+                    <td>@(names.ContainsKey(thread.UserId) ? names[thread.UserId] : "Unknown")</td>
+                    <td>@(postCounts.ContainsKey(thread.DiscussionThreadId) ? postCounts[thread.DiscussionThreadId] : 0)</td>
+                    <td><span class="badge @(thread.IsActive ? "badge-green" : "badge-grey")">@(thread.IsActive ? "Visible" : "Hidden")</span></td>
+                    <td>@thread.CreatedAt.ToString("dd MMM yyyy")</td>
+                    <td class="action-cell">
+                        <form method="post" asp-action="ToggleThreadStatus" asp-route-id="@thread.DiscussionThreadId">
+                            <button type="submit" class="btn btn-secondary">@(thread.IsActive ? "Hide" : "Show")</button>
+                        </form>
+                        <form method="post" asp-action="DeleteThread" asp-route-id="@thread.DiscussionThreadId" onsubmit="return confirm('Delete this thread and all its replies?');">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>

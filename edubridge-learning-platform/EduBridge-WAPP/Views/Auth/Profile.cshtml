@@ -1,0 +1,107 @@
+@model EduBridge_WAPP.Models.Auth.ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+    var photo = string.IsNullOrEmpty(Model.ProfilePhoto)
+        ? "/img/default-avatar.png"
+        : Model.ProfilePhoto;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth/profile.css" />
+}
+
+<div class="profile-wrapper">
+    <div class="profile-card">
+
+        @* Header: avatar + name + role *@
+        <div class="profile-header">
+            <img src="@photo" alt="Profile Photo" class="profile-avatar" id="avatarPreview" />
+            <div class="profile-header-info">
+                <h2>@Model.FullName</h2>
+                <span class="profile-role-badge">@Model.RoleName</span>
+            </div>
+        </div>
+
+        @* Success / error alerts *@
+        @if (TempData["Success"] != null)
+        {
+            <div class="auth-alert success" style="margin-bottom:20px;">@TempData["Success"]</div>
+        }
+
+        <div asp-validation-summary="ModelOnly" class="auth-alert error"
+             style="display:@(ViewData.ModelState.IsValid ? "none" : "block"); margin-bottom:20px;"></div>
+
+        @* NOTE: enctype="multipart/form-data" is required for file uploads *@
+        <form asp-action="Profile" asp-controller="Auth" method="post"
+              enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="UserId" />
+
+            <h3>Personal Details</h3>
+
+            <div class="form-group">
+                <label asp-for="FullName">Full Name</label>
+                <input asp-for="FullName" type="text" />
+                <span asp-validation-for="FullName"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" type="email" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Bio">Bio</label>
+                <textarea asp-for="Bio" rows="3" placeholder="Tell us a little about yourself..."></textarea>
+                <span asp-validation-for="Bio"></span>
+            </div>
+
+            <h3 style="margin-top:28px;">Profile Photo</h3>
+
+            <div class="form-group">
+                <div class="photo-upload-row">
+                    <img src="@photo" alt="Preview" class="photo-preview" id="photoPreview" />
+                    <div>
+                        <input asp-for="PhotoUpload" type="file"
+                               accept=".jpg,.jpeg,.png,.gif,.webp"
+                               id="photoInput"
+                               style="font-size:0.9rem;" />
+                        <span asp-validation-for="PhotoUpload"></span>
+                        <p style="font-size:0.8rem; color:#6c757d; margin-top:4px;">
+                            JPG, PNG, GIF or WEBP — max 2 MB
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:28px;">Notifications</h3>
+
+            <div class="checkbox-row">
+                <input asp-for="EmailNotifications" type="checkbox" id="emailNotif" />
+                <label for="emailNotif">Email me about new assignments and grades</label>
+            </div>
+
+            <button type="submit" class="profile-save-btn">Save Changes</button>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Live photo preview before upload
+        document.getElementById('photoInput').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('photoPreview').src = e.target.result;
+                document.getElementById('avatarPreview').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+}

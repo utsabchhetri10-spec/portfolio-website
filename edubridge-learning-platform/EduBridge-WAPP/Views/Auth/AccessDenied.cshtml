@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth/auth.css" />
+}
+
+<div class="auth-wrapper">
+    <div class="auth-card" style="text-align:center;">
+
+        <div style="font-size:4rem; margin-bottom:16px;">&#128274;</div>
+        <h2 style="color:#dc3545;">Access Denied</h2>
+        <p style="color:#6c757d; margin: 12px 0 28px;">
+            You do not have permission to view this page.
+            Please log in with the correct account.
+        </p>
+
+        <a href="/Auth/Login" class="auth-btn" style="display:inline-block; text-decoration:none; width:auto; padding: 12px 32px;">
+            Go to Log In
+        </a>
+
+        <div class="auth-links" style="margin-top:16px;">
+            <a href="/">Back to Home</a>
+        </div>
+
+    </div>
+</div>

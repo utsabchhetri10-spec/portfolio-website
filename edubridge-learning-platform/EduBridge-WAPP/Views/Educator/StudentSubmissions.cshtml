@@ -1,0 +1,14 @@
+@model List<EduBridge_WAPP.Models.Educator.SubmissionListItemVm>
+@{ ViewData["Title"]="Student Submissions"; var courses = ViewBag.Courses as List<EduBridge_WAPP.Models.Educator.Course> ?? new(); int? selected = ViewBag.SelectedCourseId as int?; }
+@section Styles { <link rel="stylesheet" href="~/css/educator/educator.css" /><style>.filter{max-width:320px;margin-bottom:16px;}.graded{color:#166534;font-weight:600;}.pending{color:#92400e;font-weight:600;}</style> }
+<div class="educator-shell">
+  <div class="educator-header"><h1 style="margin:0;">Student Submissions</h1></div>
+  <div class="educator-nav"><a href="/Educator/Dashboard">Dashboard</a><a href="/Educator/MyCourses">My Courses</a><a href="/Educator/CreateCourse">Create Course</a><a href="/Educator/CourseContentManagement">Content</a><a href="/Educator/AssignmentManagement">Assignments</a><a href="/Educator/QuizManagement">Quizzes</a><a class="active" href="/Educator/StudentSubmissions">Submissions</a></div>
+  @if (TempData["Success"]!=null){<div class="alert alert-success">@TempData["Success"]</div>}
+  <form method="get" class="filter"><label>Course</label><select name="courseId" onchange="this.form.submit()"><option value="">All courses</option>@foreach(var c in courses){<option value="@c.CourseId" selected="@(selected==c.CourseId)">@c.Title</option>}</select></form>
+  <table class="e-table"><thead><tr><th>Assignment</th><th>Student</th><th>Submitted</th><th>File</th><th>Status</th><th>Marks</th><th></th></tr></thead><tbody>
+  @foreach (var s in Model) {
+    <tr><td>@s.AssignmentTitle</td><td>@s.StudentName</td><td>@s.SubmittedAt.ToString("dd MMM yyyy HH:mm")</td><td>@if(!string.IsNullOrEmpty(s.SubmissionFile)){<a class="btn-e btn-e-secondary" href="@s.SubmissionFile" target="_blank">Download</a>}</td><td class="@(s.Status=="Graded"?"graded":"pending")">@s.Status</td><td>@(s.MarksAwarded?.ToString() ?? "-")</td><td><a class="btn-e btn-e-primary" href="/Educator/GradingFeedback?submissionId=@s.AssignmentSubmissionId">Grade</a></td></tr>
+  }
+  </tbody></table>
+</div>

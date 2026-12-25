@@ -1,0 +1,50 @@
+@model EduBridge_WAPP.Models.Admin.SystemSetting
+@{
+    ViewData["Title"] = "Edit Setting";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/admin.css" />
+}
+
+<partial name="_AdminNav" />
+
+<div class="admin-page">
+    <h1>Edit Setting</h1>
+
+    <form id="settingForm" method="post" asp-action="EditSetting" class="admin-form">
+        <input type="hidden" asp-for="SystemSettingId" />
+        <input type="hidden" asp-for="SettingKey" />
+        <input type="hidden" asp-for="Description" />
+
+        <div class="form-group">
+            <label>Setting</label>
+            <strong>@Model.SettingKey</strong>
+            <p class="muted">@Model.Description</p>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="SettingValue">Value</label>
+            <input asp-for="SettingValue" class="form-input" maxlength="250" />
+            <span asp-validation-for="SettingValue" class="field-error"></span>
+            <span id="clientError" class="field-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary" asp-action="SystemSettings">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // Client-side check (the server checks again in the controller)
+        document.getElementById('settingForm').addEventListener('submit', function (e) {
+            var value = document.getElementById('SettingValue').value.trim();
+            var error = document.getElementById('clientError');
+            error.textContent = '';
+            if (value.length === 0 || value.length > 200) {
+                e.preventDefault();
+                error.textContent = 'Value is required (maximum 200 characters).';
+            }
+        });
+    </script>
+}

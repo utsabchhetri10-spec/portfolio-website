@@ -1,0 +1,14 @@
+@model EduBridge_WAPP.Models.Educator.EducatorDashboardViewModel
+@{ ViewData["Title"]="Educator Dashboard"; }
+@section Styles { <link rel="stylesheet" href="~/css/educator/educator.css" /><style>.welcome{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;padding:20px;border-radius:12px;margin-bottom:20px;}.stat{font-size:28px;font-weight:700;color:#5b21b6;}</style> }
+<div class="educator-shell">
+  <div class="educator-header"><h1 style="margin:0;">Educator Dashboard</h1><span class="pill">Educator</span></div>
+  <div class="educator-nav"><a class="active" href="/Educator/Dashboard">Dashboard</a><a href="/Educator/MyCourses">My Courses</a><a href="/Educator/CreateCourse">Create Course</a><a href="/Educator/CourseContentManagement">Content</a><a href="/Educator/AssignmentManagement">Assignments</a><a href="/Educator/QuizManagement">Quizzes</a><a href="/Educator/StudentSubmissions">Submissions</a></div>
+  @if (TempData["Success"]!=null){<div class="alert alert-success">@TempData["Success"]</div>}
+  <div class="welcome"><h2 style="margin:0;">Welcome, @Model.EducatorName</h2><p style="margin:6px 0 0;">Manage courses, content, and student progress.</p></div>
+  <div class="card-grid"><div class="e-card"><div class="muted">Courses</div><div class="stat">@Model.CourseCount</div></div><div class="e-card"><div class="muted">Pending Submissions</div><div class="stat">@Model.PendingSubmissions</div></div><div class="e-card"><div class="muted">Active Students</div><div class="stat">@Model.TotalStudents</div></div></div>
+  <h3 class="section-title">Recent Courses</h3>
+  <table class="e-table"><thead><tr><th>Title</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody>
+  @foreach (var c in Model.RecentCourses){<tr><td>@c.Title</td><td><span class="pill">@c.Status</span></td><td>@c.CreatedAt.ToString("dd MMM yyyy")</td><td><a class="btn-e btn-e-secondary" href="/Educator/EditCourse/@c.CourseId">Edit</a></td></tr>}
+  </tbody></table>
+</div>

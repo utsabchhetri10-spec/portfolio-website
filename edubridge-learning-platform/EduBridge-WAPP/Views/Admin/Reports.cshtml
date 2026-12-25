@@ -1,0 +1,38 @@
+@model EduBridge_WAPP.Models.Admin.ReportViewModel
+@{
+    ViewData["Title"] = "Reports and Statistics";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/admin.css" />
+}
+
+<partial name="_AdminNav" />
+
+<div class="admin-page">
+    <h1>Reports and Statistics</h1>
+    <p class="muted">Charts are drawn from live database counts.</p>
+
+    <div class="report-grid">
+        <div class="report-card">
+            <h3>Users by role</h3>
+            <partial name="_BarChart" model="Model.UsersByRole" />
+        </div>
+        <div class="report-card">
+            <h3>Courses by status</h3>
+            <partial name="_BarChart" model="Model.CoursesByStatus" />
+        </div>
+        <div class="report-card">
+            <h3>Submissions by status</h3>
+            <partial name="_BarChart" model="Model.SubmissionsByStatus" />
+        </div>
+    </div>
+
+    <h2 class="section-title">Activity totals</h2>
+    <table class="admin-table narrow">
+        <tr><th>Measure</th><th>Total</th></tr>
+        <tr><td>Enrolments</td><td>@Model.TotalEnrolments</td></tr>
+        <tr><td>Quiz attempts</td><td>@Model.TotalQuizAttempts</td></tr>
+        <tr><td>Discussion threads</td><td>@Model.TotalThreads</td></tr>
+        <tr><td>Admin actions logged</td><td>@Model.TotalAdminActions</td></tr>
+    </table>
+</div>
